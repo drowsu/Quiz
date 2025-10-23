@@ -1,0 +1,78 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: space-evenly;
+    background-color: aliceblue;
+}
+
+#quiz {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    background-color: white;
+    border-radius: 5px;
+    text-align: center;
+    margin-top: 90px;
+    width: 900px;
+    height: 800px;
+}
+
+#quiz h2 {
+    border: solid 2px rgb(52, 177, 226);
+    margin-top: -30px;
+    padding: 30px 20px;
+    border-radius: 5px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+button {
+    border-style: none;
+    background-color: white;
+    border: solid 2px rgb(52, 177, 226);
+    padding: 30px 40px;
+    margin: 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: larger;
+    transition: 0.5s ease;
+}
+
+button:hover {
+    transform: scale(1.06);
+    cursor: pointer;
+    box-shadow: 0 2px 16px rgb(52, 177, 226);
+}
+
+#feedback.correta {
+    background-color: rgba(16, 197, 16, 0.1);
+    padding: 10px 15px;
+    border: green solid 2px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+#feedback.errada {
+    background-color: rgba(243, 72, 109, 0.1);
+    padding: 10px 15px;
+    border: rgb(241, 6, 6) solid 2px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.end-quiz {
+    font-weight: bold;
+    background-color: rgba(250, 233, 140, 0.589);
+    border: solid 2px rgb(255, 217, 0);
+    border-radius: 5px;
+    padding: 30px 25px;
+}

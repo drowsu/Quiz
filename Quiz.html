@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="quiz">
+        <h2>Quiz de História do Brasil</h2>
+        <div id="pergunta"></div>
+        <div id="alternativas"></div>
+        <p id="feedback"></p>
+        <button onclick="proximaPergunta()" id="proximo" style="display:none;">Próxima</button>
+    </div>
+
+    <script>
+        const perguntas = [
+            {
+                pergunta: "Em que ano o Brasil foi colonizado?",
+                alternativas: ["1492", "1500", "1520", "1450"],
+                respostaCorreta: 1
+            },
+            {
+                pergunta: "Quem foi o primeiro imperador do Brasil?",
+                alternativas: [
+                    "Dom Pedro II",
+                    "Dom João VI",
+                    "Dom Pedro I",
+                    "Dom Miguel I"
+                ],
+                respostaCorreta: 2
+            },
+            {
+                pergunta: "Quando Brasil proclamou independência?",
+                alternativas: [
+                    "1899",
+                    "1888",
+                    "1922",
+                    "1822"
+                ],
+                respostaCorreta: 3
+            },
+            {
+                pergunta: "Durante o Segundo Reinado, o Brasil foi governado por:",
+                alternativas: [
+                    "Dom Pedro I",
+                    "Dom Pedro II",
+                    "Marechal Deodoro da Fonseca",
+                    "Getúlio Vargas"
+                ],
+                respostaCorreta: 1
+            },
+            {
+                pergunta: "Qual evento marcou o fim da Monarquia e o início da República no Brasil?",
+                alternativas: [
+                    "A Revolta da Armada",
+                    "A Guerra do Paraguai",
+                    "A Proclamação da República",
+                    "A Revolução de 1930"
+                ],
+                respostaCorreta: 2
+            },
+            {
+                pergunta: "Qual é o nome da carta que Pedro Álvares Cabral enviou a Portugal relatando a chegada ao Brasil?",
+                alternativas: [
+                    "Carta de Pero Vaz de Caminha",
+                    "Carta de Dom João VI",
+                    "Carta Magna",
+                    "Carta de Independência"
+                ],
+                respostaCorreta: 0
+            },
+            {
+                pergunta: "Quem foi o líder da Inconfidência Mineira, movimento que lutava pela independência do Brasil no século XVIII?",
+                alternativas: [
+                    "Dom Pedro II",
+                    "Tiradentes",
+                    "José Bonifácio",
+                    "Getúlio Vargas"
+                ],
+                respostaCorreta: 1
+            },
+            {
+                pergunta: "Em que ano Getúlio Vargas instituiu o Estado Novo, regime de governo autoritário?",
+                alternativas: [
+                    "1930",
+                    "1937",
+                    "1945",
+                    "1954"
+                ],
+                respostaCorreta: 1
+            },
+            {
+                pergunta: "Qual país europeu invadiu o Brasil e ocupou parte do Nordeste entre 1630 e 1654?",
+                alternativas: [
+                    "França",
+                    "Inglaterra",
+                    "Holanda",
+                    "Espanha"
+                ],
+                respostaCorreta: 2
+            },
+            {
+                pergunta: "Quem foi o primeiro governador-geral do Brasil?",
+                alternativas: [
+                    "Tomé de Souza",
+                    "Duarte da Costa",
+                    "Mem de Sá",
+                    "Martim Afonso de Sousa"
+                ],
+                respostaCorreta: 0
+            }
+        ];
+
+        let perguntaAtual = 0;
+        let acertos = 0;
+
+        function carregarPergunta() {
+            const p = perguntas[perguntaAtual];
+            document.getElementById('pergunta').innerHTML = `<h3>${p.pergunta}</h3>`;
+
+            let htmlAlternativas = '';
+            p.alternativas.forEach((alt, index) => {
+                htmlAlternativas += `<button onclick="verificarResposta(${index})">${alt}</button> `;
+            });
+            document.getElementById('alternativas').innerHTML = htmlAlternativas;
+
+            document.getElementById('feedback').innerHTML = '';
+            document.getElementById('proximo').style.display = 'none';
+        }
+
+        function verificarResposta(resposta) {
+            const p = perguntas[perguntaAtual];
+            const feedback = document.getElementById('feedback');
+            feedback.classList.remove('correta', 'errada')
+
+            if (resposta === p.respostaCorreta) {
+                feedback.innerHTML = 'Correto!';
+                feedback.classList.add('correta')
+                acertos++;
+            } else {
+                feedback.innerHTML = `Errado! A resposta correta é: ${p.alternativas[p.respostaCorreta]}`;
+                feedback.classList.add('errada')
+            }
+
+            document.getElementById('proximo').style.display = 'block';
+
+            // Desabilita os botões após responder
+            const botoes = document.querySelectorAll('#alternativas button');
+            botoes.forEach(botao => {
+                botao.disabled = true;
+            });
+        }
+
+        function proximaPergunta() {
+            perguntaAtual++;
+
+            if (perguntaAtual < perguntas.length) {
+                carregarPergunta();
+            } else {
+                // Fim do quiz
+                document.getElementById('quiz').innerHTML = `
+                    <h2>Quiz Concluído!</h2>
+                    <p class="end-quiz">Você acertou ${acertos} de ${perguntas.length} perguntas!</p>
+                    <button onclick="reiniciarQuiz()">Jogar Novamente</button>
+                `;
+            }
+        }
+
+        function reiniciarQuiz() {
+            perguntaAtual = 0;
+            acertos = 0;
+            document.getElementById('quiz').innerHTML = `
+                <h2>Quiz de História do Brasil</h2>
+                <div id="pergunta"></div>
+                <div id="alternativas"></div>
+                <p id="feedback"></p>
+                <button onclick="proximaPergunta()" id="proximo" style="display:none;">Próxima</button>
+            `;
+            carregarPergunta();
+        }
+
+        // Inicia o quiz
+        carregarPergunta();
+    </script>
+</body>
+
+</html>
